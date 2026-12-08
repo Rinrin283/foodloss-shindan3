@@ -154,6 +154,19 @@ a.btn.big{text-decoration:none;text-align:center}
 .tl .tn{font-weight:900;font-size:10px}
 .tl .tc{font-size:9px;opacity:.7}
 .tl.me{background:#ffe08a;border-width:2px;box-shadow:2px 2px 0 #1b1340}
+.mail{user-select:all;-webkit-user-select:all;font-weight:700}
+.q-meta{justify-content:space-between;align-items:center}
+.period{font-size:13px;color:var(--sub);font-weight:700}
+.where{margin:0 0 16px}
+.where-t{font-weight:900;margin:0 0 8px}
+.where-t span{font-weight:500;font-size:13px;color:var(--sub);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:700;background:#fff;color:#1b1340;border:2px solid #1b1340;border-radius:99px;padding:6px 14px;cursor:pointer}
+.chip[aria-checked="true"]{background:#ffd23f;box-shadow:2px 2px 0 #1b1340}
+.about-you{background:#fff;color:#1b1340;border:3px solid #1b1340;border-radius:18px;padding:12px 14px 14px;margin:0 0 16px}
+.about-you .where-t{margin-bottom:4px}
+.lab{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.sel{width:100%;font:inherit;font-size:16px;font-weight:700;background:#fff;color:#1b1340;border:2px solid #1b1340;border-radius:12px;padding:10px 12px}
 </style>
 </head>
 <body>
@@ -188,15 +201,24 @@ a.btn.big{text-decoration:none;text-align:center}
   <p class="subtitle">2分でわかる行動診断</p>
   <p class="lead">通学、通勤、家事、育児、仕事、勉強…。毎日いそがしいのに、食品ロスなんて気にしてられない！そう思ってない？</p>
   <p>2分だけ、いつもの行動をふり返ってみよう。あなたの暮らしに、食品ロスの“きっかけ”が隠れてるかも。</p>
-  <p class="sub">正解はないよ。直感でサクッと選んでね。</p>
-  <div class="data"><b>📝 回答の記録について</b><br>診断の改善のために、12問の回答（A/B）・診断コード・送信日時を記録します。メールアドレスなど個人情報は一切取得しません。</div>
+  <p class="sub">最近1か月くらいを思い出して、直感でサクッと選んでね。正解はないよ。</p>
+  <div class="about-you">
+    <p class="where-t">あなたについて<span>（任意・あとから変えられます）</span></p>
+    <span class="lab" id="genderLab">性別</span>
+    <div id="genderList" class="chips" role="radiogroup" aria-labelledby="genderLab"></div>
+    <label class="lab" for="ageSel">年齢</label>
+    <select id="ageSel" class="sel"><option value="">選ばない</option></select>
+    <label class="lab" for="jobSel">職業</label>
+    <select id="jobSel" class="sel"><option value="">選ばない</option></select>
+  </div>
+  <div class="data"><b>📝 回答の記録について</b><br>診断の改善のために、12問の回答（A/B）・診断コード・送信日時・性別・年齢・職業（いずれも任意）・リンク元・この端末の匿名の番号を記録します。メールアドレスなど個人情報は一切取得しません。<br>問い合わせ先：<span class="mail">k.suzuki31c@gmail.com</span></div>
   <button class="btn big" id="go">診断をはじめる</button>
   <p class="note">試作版です。対策は消費者庁の食品ロス削減ガイドブックを参考にしています。</p>
 </section>
 
 <section id="quiz" hidden>
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i></i></div>
-  <div class="q-meta"><span id="qNum"></span></div>
+  <div class="q-meta"><span class="period">最近1か月くらいのことを思い出してね</span><span id="qNum"></span></div>
   <p class="q-title" id="qText"></p>
   <div id="choices"></div>
   <button class="back" id="back">ひとつ前に戻る</button>
@@ -212,7 +234,7 @@ a.btn.big{text-decoration:none;text-align:center}
     <div class="stickers" id="lamps"></div>
   </div>
   <div class="about">
-    <h2>あなたってこんな人</h2>
+    <h2>こんな部分があるかも</h2>
     <p id="pers"></p>
     <div class="good"><h3>✨ いいところ</h3><ul id="goodList"></ul></div>
     <div class="exp"><h3>👀 今回の回答で気になったこと</h3><ul id="expList"></ul>
@@ -304,27 +326,27 @@ const QD = [
  {good:"何がどこにあるか、だいたい把握できてる",bad:"冷蔵庫や棚がいっぱいで、何があるか探しがち",title:"冷蔵庫の1段だけ整理する",scene:"週末に冷蔵庫の1段だけ取り出して、期限が近いものを手前に並べ直す。",pg:"p.74"},
  {good:"買った食品の置き場所を、ちゃんと把握できてる",bad:"買ったはずの食品が、あとから奥で見つかることがある",title:"食品の定位置を決める",scene:"買い物から帰ったら、新しく買った食品を「手前の定位置」に入れる。",pg:"p.68"},
  {good:"「いつか使うかも」より、使う予定を考えて買えてる",bad:"「いつか使うかも」の食品が、予定のないまま残りがち",title:"「いつか使うかも」に使う日をつける",scene:"家にある「いつか使うかも」の食品を1つ選んで、今週のどこで使うか決める。",pg:"p.68"},
- {good:"食べきれる量だけ開けるなど、残さない工夫がある",bad:"開けたお菓子や食品が、食べきれず残りがち",title:"開けるときは食べ切れる量だけ",scene:"お菓子を開けるとき、食べ切れる分だけ出して、残りはすぐ封をする。",pg:"p.56"},
+ {good:"食べきれる量だけ開けるなど、残さない工夫がある",bad:"開けたお菓子や食品が、食べきれず残りがち",title:"開けるときは食べ切れる量だけ",scene:"お菓子を開けるとき、食べ切れる分だけ出して、残りはすぐ封をする。",pg:"p.68"},
  {good:"余った料理や食材の、次の出番を決められてる",bad:"余った料理や食材の次の出番が決まらず、残りがち",title:"余ったら、その場で「次いつ食べる？」",scene:"食事のあと、余りを保存容器に入れるときに、食べる日をスマホのメモか付箋に書く。",pg:"p.64"},
  {good:"期限が近い食品を、先に使う献立にできてる",bad:"期限が近い食品の使い道が思いつかず、残ることがある",title:"期限がいちばん近いものを明日のごはんに",scene:"冷蔵庫で期限がいちばん近いものを1つ選んで、明日のごはんに入れる。",pg:"p.56"}
 ];
 const PERS = {
-"0000":"計画的で、先のことまで考えられるタイプ。冷蔵庫の中も頭の中もスッキリしてるはず。",
-"0001":"段取り上手でしっかり者。ただ、ラストの詰めだけちょっと気が抜けちゃう愛されキャラ。",
-"0010":"買い物も料理もそつなくこなす器用タイプ。ただ、冷蔵庫の中までは目が届かないことも。",
-"0011":"食品を見つけるのは得意だけど、食べる日を決めるのは後回しにしがちなマイペース派。",
-"0100":"その場のひらめきを大事にする自由人。決まりごとより、気分と直感で動くタイプ。",
-"0101":"サービス精神旺盛で、つい「もっと作っちゃお！」となるムードメーカー気質。",
-"0110":"思い立ったらすぐ動ける行動派。やりたい気持ちが先に走って、片付けが追いつかないことも。",
-"0111":"細かいことは気にしないおおらかタイプ。ゆるさは魅力だけど、ちょっとだけ整えたい。",
-"1000":"好奇心旺盛で、いい情報をキャッチするのが得意。「お得」「新作」に出会うとテンションが上がる。",
-"1001":"ワクワクを大事にする楽しみ上手。買った瞬間の気持ちが最高潮になりやすい。",
-"1010":"フットワーク軽めで、行き当たりばったりも楽しめるタイプ。確認は後回しになりがち。",
-"1011":"ストックがあると安心したい心配性さん。気づいたら家に備蓄が増えてる。",
-"1100":"気前がよくてノリのいい盛り上げ役。やるなら全力で、量も勢いもつい増えがち。",
-"1101":"みんなでワイワイが好きなパーティー気質。盛り上がると量の感覚がバグりがち。",
-"1110":"決めたらすぐ動く勢い型。スピード感はあるけど、ブレーキを踏むのはちょっと苦手。",
-"1111":"好奇心も食欲もフルパワーの食いしん坊。熱量が高いからこそ、伸びしろ大。"
+"0000":"買う・作る・しまう・食べ切るのどの場面でも、先を考えて動けている部分が多いかも。",
+"0001":"買うことや作ることは順調な一方で、開けたあとの残りに、気が向きにくい場面があるかも。",
+"0010":"買うことや作ることはスムーズな一方で、冷蔵庫や棚の中までは、目が届きにくい場面があるかも。",
+"0011":"食品を見つけたり買ったりはできても、食べる日を決めるのが後回しになりやすい部分があるかも。",
+"0100":"その場のひらめきや気分で、献立や作る量を決める場面が多いかも。",
+"0101":"つい「もっと作っちゃお！」となって、余りの行き先が決まらないこともあるかも。",
+"0110":"思い立ってすぐ作るぶん、片付けや在庫の把握が追いつかない場面があるかも。",
+"0111":"作る・しまう・食べ切るの場面を、気楽に進めているぶん、あとから困ることがあるかも。",
+"1000":"「お得」や「新作」に出会ったとき、使い道より先にかごに入れちゃう場面があるかも。",
+"1001":"買った瞬間は気分が上がっても、食べる出番が後回しになりやすい場面があるかも。",
+"1010":"買い物の前に家の在庫を確認するのが後回しになって、同じものを買っちゃう場面があるかも。",
+"1011":"「あると安心」で買い足して、そのまま奥で眠らせてしまう場面があるかも。",
+"1100":"買うときも作るときも、勢いや気分で量が増えちゃう場面があるかも。",
+"1101":"みんなで食べる想定で多めに買って作って、余りの使い道が決まらない場面があるかも。",
+"1110":"買い物から冷蔵庫まで勢いで進めて、立ち止まって考える場面が少ないかも。",
+"1111":"買う・作る・しまう・食べ切るのどの場面にも、見直せそうなところがあるかも。逆に言えば、どこから始めても変化を感じやすいかも。"
 };
 
 const PDF = "https://www.caa.go.jp/policies/policy/consumer_policy/information/food_loss/pamphlet/assets/consumer_education_cms201_260911_01.pdf";
@@ -335,16 +357,38 @@ function pgLinks(s){
 const $ = id => document.getElementById(id);
 let idx = 0, ans = [];
 function show(id){["start","quiz","result"].forEach(s=>$(s).hidden = s!==id); window.scrollTo(0,0);}
+const RID=(()=>{ try{ let v=localStorage.getItem("fl_id"); if(!v){ v=Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36).padStart(2,"0")).join("").slice(0,10); localStorage.setItem("fl_id",v); } return v; }catch(e){ return "n"+Math.random().toString(36).slice(2,10); } })();
+const SRC=(()=>{ try{ const p=new URLSearchParams(location.search).get("from"); if(p) return p.slice(0,40); if(document.referrer) return new URL(document.referrer).hostname.slice(0,60); }catch(e){} return "direct"; })();
+const DEMO_ENTRY={gender:"entry.192851885",age:"entry.208737007",job:"entry.581394116"};
+const GENDER=["女性","男性","その他"];
+const AGES=["10歳未満","10代","20代","30代","40代","50代","60代","70代","80代以上"];
+const JOBS=["経営者・役員","会社員(総合職)","会社員(一般職)","契約社員・派遣社員","パート・アルバイト","公務員(教職員除く)","教職員","医療関係者","自由業・自営業","専業主婦・主夫","学生","士業","無職","定年退職","その他"];
+let gender="";
+(function(){
+  const box=$("genderList");
+  GENDER.forEach(g=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.setAttribute("role","radio"); b.setAttribute("aria-checked","false"); b.textContent=g;
+    b.onclick=()=>{ const on=gender!==g; gender=on?g:""; box.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-checked",(x===b&&on)?"true":"false")); };
+    box.appendChild(b);
+  });
+  [["ageSel",AGES],["jobSel",JOBS]].forEach(([id,arr])=>{
+    const s=$(id); arr.forEach(v=>{ const o=document.createElement("option"); o.value=v; o.textContent=v; s.appendChild(o); });
+  });
+})();
 let lock=false;
 function lockIt(){ lock=true; setTimeout(()=>{lock=false;},600); }
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfAhPKfEfvaD4mnyxkoE-MuxniWB_2dyokbP0nQ6GiApKNv4Q/formResponse";
 let sendT=null, pending=null;
-function queueSend(){ pending={p:ans.join(""),c:compute().code}; clearTimeout(sendT); sendT=setTimeout(flush,8000); }
+function queueSend(){ pending={p:ans.join(""),c:compute().code,g:gender,a:$("ageSel").value,j:$("jobSel").value}; clearTimeout(sendT); sendT=setTimeout(flush,8000); }
 function flush(){
   if(!pending) return; clearTimeout(sendT);
   const d=pending; pending=null;
   try{
-    const body=new URLSearchParams({"entry.1428677149":d.p,"entry.1696568359":d.c});
+    const body=new URLSearchParams({"entry.1428677149":d.p,"entry.1696568359":d.c,"entry.1465863682":SRC,"entry.1115893240":RID});
+    if(DEMO_ENTRY.gender) body.append(DEMO_ENTRY.gender,d.g||"");
+    if(DEMO_ENTRY.age) body.append(DEMO_ENTRY.age,d.a||"");
+    if(DEMO_ENTRY.job) body.append(DEMO_ENTRY.job,d.j||"");
     if(navigator.sendBeacon && document.visibilityState==="hidden"){ navigator.sendBeacon(FORM,body); }
     else{ fetch(FORM,{method:"POST",mode:"no-cors",body}).catch(()=>{}); }
   }catch(e){}
